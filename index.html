@@ -1,229 +1,195 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LinkMe</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: sans-serif;
-            background: radial-gradient(circle at top, #12385c 0%, #081b31 42%, #04101f 100%);
-            color: #f5f8fc;
-            min-height: 100vh;
-            justify-content: center;
-            align-items: center;
-            display: flex;
-            padding: 20px;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        body.light {
-            background: linear-gradient(135deg, #eef4f8 0%, #d9e6ef 100%);
-            color: #142536;
-        }
-
-        .container {
-            max-width: 600px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .profile img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            margin-bottom: 15px;
-        }
-
-        h1 {
-            color: #ffffff;
-            font-size: 26px;
-        }
-
-        body.light h1 {
-            color: #222;
-        }
-
-        p {
-            color: #c5d5e4;
-            margin-bottom: 30px;
-        }
-
-        body.light p {
-            color: #4a6072;
-        }
-
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
-
-        .link {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: #fff;
-            color: #333;
-            text-decoration: none;
-            border-radius: 10px;
-            padding: 15px;
-            font-weight: 600;
-            transition: 0.2s;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        body:not(.light) .link {
-            background: rgba(255, 255, 255, 0.1);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .link::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 10px;
-            background: rgba(71, 177, 213, 0.14);
-            opacity: 0;
-            transition: opacity 0.2s;
-            pointer-events: none;
-        }
-
-        body.light .link:before {
-            background: rgba(20, 77, 108, 0.08);
-        }
-
-        .link:hover::before {
-            opacity: 1;
-        }
-
-        .link:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
-        }
-
-        .link i,
-        .link span {
-            position: relative;
-            z-index: 1;
-        }
-
-        .footer {
-            margin-top: 30px;
-            color: #ccc;
-            font-size: 14px;
-        }
-
-        body.light .footer {
-            color: #666;
-        }
-
-            @media (max-width: 480px) {
-                h1 {
-                    font-size: 22px;
-                }
-                .link {
-                    font-size: 15px;
-                    padding: 12px;
-                }
-                .theme-btn {
-                    width: 40px;
-                    height: 40px;
-                    font-size: 18px;
-                }
-            }
-
-        .theme-btn {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 45px;
-            height: 45px;
-            border: none;
-            border-radius: 50%;
-            font-size: 20px;
-            cursor: pointer;
-            background: rgba(255, 255, 255, 0.14);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-        }
-
-        body.light .theme-btn {
-            background: rgba(255, 255, 255, 0.72);
-            color: #17344d;
-            border-color: rgba(23, 52, 77, 0.16);
-        }
-
-        .theme-btn:hover {
-            background: rgba(255, 255, 255, 0.3);
-        }
-    </style>
+    <meta name="description"
+        content="CeLore — Plataforma integrada de CRM + DMS para empresas de motocicletas elétricas no Brasil.">
+    <title>CeLore — CRM + DMS para motos elétricas</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-    <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-        <i class="fa fa-sun-o"></i>
-    </button>
-    
-    <div class="container">
-        <div class="profile">
-            <img id="profileImg">
-            <h1 id="profileName"></h1>
-            <p id="profileBio"></p>
+    <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+    <header class="topo">
+        <nav class="menu" aria-label="Navegação principal">
+            <a class="logo" href="#">
+                <img src="assets/Logo.png" alt="Logo CeLore">
+            </a>
+            <ul id="menu-list">
+                <li><a href="#plataformas">Plataforma</a></li>
+                <li><a href="#ecossistema">Ecossistema</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+            <div class="menu-side">
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-list"
+                    aria-label="Abrir menu">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="hero">
+            <p class="hero-badge reveal"><span class="dot"></span> CRM + DMS &nbsp;//&nbsp; Baixada Santista — BR</p>
+            <h1 class="reveal" style="--i:1">
+                O sistema operacional das lojas de motos elétricas.
+            </h1>
+            <p class="hero-sub reveal" style="--i:2">
+                Plataforma integrada de <span>CRM</span> + <span>DMS</span> para vender,
+                gerenciar estoque e operar assistência — tudo em tempo real.
+            </p>
+            <div class="hero-actions reveal" style="--i:3">
+                <a class="btn-primary" href="#plataformas">Ver demonstração</a>
+                <a class="btn-ghost" href="#contato">Falar com especialista</a>
+            </div>
+            <dl class="hero-meta reveal" style="--i:4">
+                <div>
+                    <dt>Tempo real</dt>
+                    <dd>Estoque + vendas</dd>
+                </div>
+                <div>
+                    <dt>2 módulos</dt>
+                    <dd>CRM + DMS unidos</dd>
+                </div>
+                <div>
+                    <dt>Baixada</dt>
+                    <dd>Operação local</dd>
+                </div>
+            </dl>
         </div>
 
-        <div class="links" id="linksContainer"></div>
-        <div class="footer">© All rights reserved.</div>
+        <figure class="hero-sistema reveal" style="--i:5" data-tilt data-reveal="zoom">
+            <figcaption class="sys-bar" aria-hidden="true">
+                <span class="sys-dots"><i></i><i></i><i></i></span>
+                <span class="sys-title">celore.app / painel-geral</span>
+                <span class="sys-live"><span class="dot"></span> ao vivo</span>
+            </figcaption>
+            <div class="sys-shot">
+                <img src="assets/Sistema.png" alt="Foto do dashboard principal do CeLore" data-parallax-img>
+            </div>
+            <div class="sys-chip chip-a" data-parallax="0.06">Estoque sincronizado</div>
+            <div class="sys-chip chip-b" data-parallax="0.12">Venda #1248 aprovada</div>
+        </figure>
+    </header>
+
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>CRM + DMS&ensp;·&ensp;Estoque tempo
+                real&ensp;·&ensp;Oficina&ensp;·&ensp;Financeiro&ensp;·&ensp;NF-e&ensp;·&ensp;Baixada
+                Santista&ensp;·&ensp;</span>
+            <span>CRM + DMS&ensp;·&ensp;Estoque tempo
+                real&ensp;·&ensp;Oficina&ensp;·&ensp;Financeiro&ensp;·&ensp;NF-e&ensp;·&ensp;Baixada
+                Santista&ensp;·&ensp;</span>
+        </div>
     </div>
 
-    <script>
-        const profile = {
-            name: "Lucas Rozario",
-            bio: "Estudante de Desenvolvimento de Sistemas | ETEC",
-            image: "Lucas.png"
-        }
+    <main>
+        <section id="plataformas" class="sec">
+            <div class="sec-head reveal">
+                <p class="eyebrow">01 — Plataforma</p>
+                <h2>Tudo conectado.<br>Em tempo real.</h2>
+                <p class="sec-sub">Um único painel para a operação inteira. Sem planilhas, sem retrabalho, sem achismo.
+                </p>
+            </div>
+            <ul class="plat-list">
+                <li class="reveal" style="--i:0"><span class="idx">01</span>
+                    <div>
+                        <h3>DMS</h3>
+                        <p>Gestão de concessionária: veículos, documentos e garantia.</p>
+                    </div><span class="tag">Núcleo</span>
+                </li>
+                <li class="reveal" style="--i:1"><span class="idx">02</span>
+                    <div>
+                        <h3>CRM</h3>
+                        <p>Funil, follow-up e pós-venda que convertem visita em venda.</p>
+                    </div><span class="tag">Vendas</span>
+                </li>
+                <li class="reveal" style="--i:2"><span class="idx">03</span>
+                    <div>
+                        <h3>Estoque</h3>
+                        <p>Peças e baterias com baixa automática e alerta de ruptura.</p>
+                    </div><span class="tag">Tempo real</span>
+                </li>
+                <li class="reveal" style="--i:3"><span class="idx">04</span>
+                    <div>
+                        <h3>Oficina</h3>
+                        <p>Ordens de serviço, checklist e histórico por chassi.</p>
+                    </div><span class="tag">Serviço</span>
+                </li>
+                <li class="reveal" style="--i:4"><span class="idx">05</span>
+                    <div>
+                        <h3>Financeiro</h3>
+                        <p>Parcelas, repasses e comissões conciliados na hora.</p>
+                    </div><span class="tag">Caixa</span>
+                </li>
+                <li class="reveal" style="--i:5"><span class="idx">06</span>
+                    <div>
+                        <h3>Relatórios</h3>
+                        <p>Giro, margem e conversão por vendedor, loja e modelo.</p>
+                    </div><span class="tag">Dados</span>
+                </li>
+            </ul>
+        </section>
 
-        const links = [ 
-            { title: "Portfolio", url: "https://lucasooliveira220-dev.github.io/Portfolio/", icon:"fa fa-briefcase" },
-            { title: "GitHub", url: "https://github.com/lucasooliveira220-dev", icon:"fa fa-github" },
-            { title: "LinkedIn", url: "https://www.linkedin.com/in/lucas-rozario-oliveira-b67002409/", icon:"fa fa-linkedin-square" }
-        ]
+        <section id="ecossistema" class="sec eco">
+            <div class="eco-grid">
+                <div class="reveal" data-reveal="left">
+                    <p class="eyebrow">02 — Ecossistema</p>
+                    <h2>Atuação na<br>Baixada Santista.</h2>
+                    <p class="sec-sub">Nascemos onde a operação acontece: salão, pátio e oficina. O CeLore fala a língua
+                        de quem vende moto elétrica no litoral — umidade, entrega e assistência rápida.</p>
+                    <ul class="eco-points">
+                        <li>Implantação em dias, não meses</li>
+                        <li>Suporte em português, no seu fuso</li>
+                        <li>Funciona no balcão e no celular</li>
+                    </ul>
+                    <ul class="eco-stats">
+                        <li class="reveal" style="--i:0"><strong><span data-count="120"
+                                    data-suffix="+">0</span></strong><span>lojas operando</span></li>
+                        <li class="reveal" style="--i:1"><strong><span data-count="98"
+                                    data-suffix="%">0</span></strong><span>conciliação no prazo</span></li>
+                        <li class="reveal" style="--i:2"><strong><span data-count="24"
+                                    data-suffix="/7">0</span></strong><span>painel sempre no ar</span></li>
+                    </ul>
+                    <a class="btn-ghost" href="#contato">Conhecer a operação</a>
+                </div>
+                <figure class="eco-fig reveal" style="--i:1" data-reveal="wipe">
+                    <img src="assets/Santos.jpg" alt="Baixada Santista">
+                    <figcaption><span class="dot"></span> Santos — SP · 23.9°S 46.3°W</figcaption>
+                </figure>
+            </div>
+        </section>
 
-        document.getElementById("profileName").textContent = profile.name;
-        document.getElementById("profileBio").textContent = profile.bio;
-        document.getElementById("profileImg").src = profile.image;
+        <section class="cta reveal" data-reveal="zoom">
+            <h2>Pronto para acelerar sua operação?</h2>
+            <p>Teste o CeLore na sua loja com seus dados reais.</p>
+            <div class="hero-actions">
+                <a class="btn-primary" href="#contato">Solicitar acesso</a>
+                <a class="btn-ghost light" href="#plataformas">Rever plataforma</a>
+            </div>
+        </section>
+    </main>
 
-        const container = document.getElementById("linksContainer");
-        links.forEach((link) => {
-            container.innerHTML += `
-                <a class="link" href="${link.url}" target="_blank">
-                    <i class="${link.icon}"></i> <span>${link.title}</span>
-                </a>`;
-        })
+    <footer id="contato">
+        <div class="footer-content">
+            <p class="footer-logo">CeLore<span>.</span></p>
+            <p class="footer-tag">CRM + DMS para motos elétricas no Brasil.</p>
+            <div class="footer-row">
+                <a href="mailto:celore.solutions@gmail.com">celore.solutions@gmail.com</a>
+                <nav aria-label="Rodapé">
+                    <a href="#plataformas">Plataforma</a>
+                    <a href="#ecossistema">Ecossistema</a>
+                    <a href="https://www.instagram.com/celore.solutions?stkn=NzF4MWdjeXhnemp6"
+                        class="botao-link">Instagram</a>
+                </nav>
+            </div>
+            <p class="footer-small">© <span id="ano">2026</span> CeLore — Baixada Santista, SP.</p>
+        </div>
+    </footer>
 
-        const toggle = document.getElementById("themeToggle");
-        toggle.onclick = () => {
-            document.body.classList.toggle("light");
-            toggle.innerHTML = document.body.classList.contains("light")
-                ? '<i class="fa fa-moon-o"></i>'
-                : '<i class="fa fa-sun-o"></i>';
-        };
-    </script>
+    <button id="topo-btn" type="button" aria-label="Voltar ao topo">↑</button>
+    <script src="js/script.js" defer></script>
 </body>
+
 </html>

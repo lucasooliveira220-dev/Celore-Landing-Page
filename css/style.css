@@ -1420,6 +1420,53 @@ footer {
   background: var(--accent);
 }
 
+.pitch-section {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-l);
+  border-top: var(--border);
+  text-align: center;
+}
+
+.pitch-copy {
+  max-width: 780px;
+}
+
+.pitch-section .section-marker {
+  justify-content: center;
+}
+
+.pitch-section h2 {
+  margin: 0 0 var(--space-s);
+  font: 800 clamp(var(--step-3), 5vw, var(--step-5))/1.08 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.pitch-description {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--ink-2);
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.pitch-player {
+  width: min(100%, 1000px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 18px;
+  background: #090807;
+  box-shadow: var(--shadow);
+}
+
+.pitch-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .presentation-text,
 .support-copy>p {
   max-width: 590px;

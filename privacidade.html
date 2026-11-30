@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Cookies e Privacidade — CeLore</title>
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('celore-theme');
+                if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.dataset.theme = theme;
+            } catch (_) {}
+        }());
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="privacy-page">
+    <header class="privacy-header">
+        <nav class="menu" aria-label="Navegação principal">
+            <a class="logo" href="index.html"><img src="./assets/logo.png" alt="CeLore"></a>
+            <ul><li><a href="index.html#plataformas" data-i18n="nav.platform">Plataforma</a></li><li><a href="index.html#atuacao" data-i18n="nav.ecosystem">Atuação</a></li><li><a href="index.html#contato" data-i18n="nav.contact">Contato</a></li><li><a href="privacidade.html" data-i18n="nav.privacy">Privacidade</a></li></ul>
+            <div class="menu-side">
+                <div class="language-switcher" aria-label="Idioma"><button type="button" data-lang="pt">PT</button><span>|</span><button type="button" data-lang="en">EN</button></div>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.4A9 9 0 1 1 8.6 3a7 7 0 0 0 12.4 12.4Z"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="privacy-page-main">
+        <section class="privacy-hero">
+            <p class="privacy-marker"><span data-i18n="privacy.eyebrow">LGPD CELORE</span><i></i></p>
+            <h1 data-i18n="privacy.title">Política de Cookies e Privacidade</h1>
+            <p data-i18n="privacy.intro">Esta página reúne informações sobre privacidade, tratamento de dados, direitos dos titulares e termos de utilização da CeLore.</p>
+        </section>
+
+        <div class="privacy-layout">
+            <article class="privacy-accordions">
+                <details class="privacy-accordion" open>
+                    <summary><span class="accordion-number">01</span><span data-i18n="privacy.accordion1.title">Aviso de Privacidade</span><span class="accordion-arrow" aria-hidden="true"></span></summary>
+                    <div class="accordion-content">
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.arrival.title">A) Como seus dados chegam até nós</h3><p data-i18n="privacy.accordion1.arrival.text">Os dados chegam voluntariamente por formulários, solicitações de contato, interesse na plataforma, pedidos de apresentação ou mensagens enviadas pelo visitante.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.info.title">B) Quais informações podem ser coletadas</h3><p data-i18n="privacy.accordion1.info.text">Podem ser coletados nome, e-mail, assunto e mensagem. Também podem ser solicitados telefone e empresa em formulários específicos. Dados técnicos não são descritos nesta página sem confirmação de uma ferramenta ativa.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.use.title">C) Como utilizamos as informações</h3><p data-i18n="privacy.accordion1.use.text">As informações podem ser utilizadas para responder contatos, apresentar a plataforma, esclarecer dúvidas, atender solicitações de privacidade e dar continuidade a contatos iniciados pelo visitante.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.cookies.title">D) Cookies e navegação</h3><p data-i18n="privacy.accordion1.cookies.text">Cookies podem armazenar preferências necessárias ao funcionamento e lembrar escolhas, como idioma e tema. Cookies não essenciais devem ser ativados apenas após consentimento. É possível revisar ou alterar a escolha pelas configurações de cookies.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.sharing.title">E) Compartilhamento</h3><p data-i18n="privacy.accordion1.sharing.text">Os dados podem passar por serviços necessários ao funcionamento ou atendimento do site, inclusive o encaminhamento de formulários. Informações também poderão ser fornecidas quando houver exigência legal aplicável.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.security.title">F) Segurança</h3><p data-i18n="privacy.accordion1.security.text">Buscamos utilizar medidas adequadas e proporcionais à proteção das informações. Esta página não afirma mecanismos técnicos específicos que não tenham sido confirmados no projeto.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion1.retention.title">G) Retenção</h3><p data-i18n="privacy.accordion1.retention.text">Os dados podem ser mantidos pelo período necessário às finalidades informadas e às obrigações legais aplicáveis. Preferências locais podem permanecer no navegador até serem alteradas ou excluídas pelo visitante.</p></div>
+                    </div>
+                </details>
+
+                <details class="privacy-accordion">
+                    <summary><span class="accordion-number">02</span><span data-i18n="privacy.accordion2.title">LGPD CeLore</span><span class="accordion-arrow" aria-hidden="true"></span></summary>
+                    <div class="accordion-content">
+                        <p data-i18n="privacy.accordion2.intro">Nos termos da LGPD, o titular pode exercer seus direitos, observadas as hipóteses legais aplicáveis:</p>
+                        <ul class="lgpd-rights">
+                            <li data-i18n="privacy.accordion2.right1">Confirmar se seus dados estão sendo tratados.</li>
+                            <li data-i18n="privacy.accordion2.right2">Solicitar acesso aos dados.</li>
+                            <li data-i18n="privacy.accordion2.right3">Solicitar correção de dados incompletos ou desatualizados.</li>
+                            <li data-i18n="privacy.accordion2.right4">Solicitar anonimização, bloqueio ou eliminação de dados, quando cabível.</li>
+                            <li data-i18n="privacy.accordion2.right5">Obter informações sobre compartilhamento de dados.</li>
+                            <li data-i18n="privacy.accordion2.right6">Solicitar portabilidade, quando aplicável.</li>
+                            <li data-i18n="privacy.accordion2.right7">Revogar consentimentos concedidos, quando aplicável.</li>
+                            <li data-i18n="privacy.accordion2.right8">Exercer outros direitos previstos na legislação.</li>
+                        </ul>
+                        <p data-i18n="privacy.accordion2.help">Utilize o formulário “Solicitação de Dados” ao lado para solicitar informações ou exercer seus direitos.</p>
+                    </div>
+                </details>
+
+                <details class="privacy-accordion">
+                    <summary><span class="accordion-number">03</span><span data-i18n="privacy.accordion3.title">Termos de Uso da Plataforma</span><span class="accordion-arrow" aria-hidden="true"></span></summary>
+                    <div class="accordion-content">
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.purpose.title">A) Apresentação e finalidade</h3><p data-i18n="privacy.accordion3.purpose.text">A CeLore apresenta uma plataforma CRM + DMS voltada à gestão de lojas de motos elétricas, com referência a gestão de concessionárias, CRM, veículos, estoque, peças e baterias, oficina, financeiro e relatórios. Recursos demonstrativos ou conceituais podem depender de implantação ou disponibilidade confirmada.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.use.title">B) Utilização e responsabilidades</h3><p data-i18n="privacy.accordion3.use.text">O usuário deve utilizar a plataforma de forma lícita, respeitar o uso autorizado e evitar ações que comprometam sua operação, segurança ou integridade.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.info.title">C) Informações inseridas</h3><p data-i18n="privacy.accordion3.info.text">Cada usuário é responsável pelas informações que fornece ou insere em uma plataforma efetivamente disponibilizada, incluindo a veracidade e a autorização necessárias para seu uso.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.availability.title">D) Disponibilidade e limitações</h3><p data-i18n="privacy.accordion3.availability.text">A apresentação deste site não garante disponibilidade permanente, implantação específica ou funcionamento de todos os recursos. Interrupções, atualizações e limitações técnicas podem ocorrer.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.ip.title">E) Propriedade intelectual</h3><p data-i18n="privacy.accordion3.ip.text">Marcas, conteúdos, interfaces e demais elementos da CeLore pertencem aos seus respectivos titulares e não podem ser utilizados fora da autorização aplicável.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.changes.title">F) Alterações nos termos</h3><p data-i18n="privacy.accordion3.changes.text">Os termos podem ser atualizados para refletir mudanças na plataforma, no site ou nas regras aplicáveis. A versão publicada nesta página representa os termos vigentes nela.</p></div>
+                        <div class="policy-topic"><h3 data-i18n="privacy.accordion3.general.title">G) Disposições gerais</h3><p data-i18n="privacy.accordion3.general.text">As regras desta página devem ser interpretadas de forma conjunta com as informações públicas da CeLore e com a legislação aplicável. Situações não tratadas aqui serão analisadas conforme a operação efetivamente disponibilizada.</p></div>
+                    </div>
+                </details>
+
+                <details class="privacy-accordion">
+                    <summary><span class="accordion-number">04</span><span data-i18n="privacy.accordion4.title">Contato</span><span class="accordion-arrow" aria-hidden="true"></span></summary>
+                    <div class="accordion-content">
+                        <p data-i18n="privacy.accordion4.text">Para dúvidas sobre privacidade, solicitações relacionadas a dados pessoais ou exercício de direitos previstos na LGPD, utilize o formulário “Solicitação de Dados”. Para dúvidas sobre plataforma, demonstrações ou outros assuntos, utilize os canais existentes no site.</p>
+                    </div>
+                </details>
+            </article>
+
+            <aside class="data-request-card">
+                <p class="request-card-label" data-i18n="privacy.request.label">PRIVACIDADE</p>
+                <h2 data-i18n="privacy.request.title">Solicitação de Dados</h2>
+                <p data-i18n="privacy.request.text">Se você deseja obter informações sobre seus dados pessoais, solicitar correções, exclusão ou exercer outros direitos previstos na LGPD, preencha o formulário abaixo.</p>
+                <form class="data-request-form" action="https://formsubmit.co/celore.solutions@gmail.com" method="POST">
+                    <label for="privacy-name"><span data-i18n="privacy.request.name">Nome completo</span>
+                        <input id="privacy-name" name="name" type="text" autocomplete="name" required>
+                    </label>
+                    <label for="privacy-email"><span data-i18n="privacy.request.email">Email</span>
+                        <input id="privacy-email" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label for="privacy-request-type"><span data-i18n="privacy.request.type">Tipo de solicitação</span>
+                        <select id="privacy-request-type" name="request_type" required>
+                            <option value="" data-i18n="privacy.request.typePlaceholder">Selecione uma opção</option>
+                            <option value="Acesso aos meus dados" data-i18n="privacy.request.type1">Acesso aos meus dados</option>
+                            <option value="Correção de dados" data-i18n="privacy.request.type2">Correção de dados</option>
+                            <option value="Exclusão de dados" data-i18n="privacy.request.type3">Exclusão de dados</option>
+                            <option value="Revogação de consentimento" data-i18n="privacy.request.type4">Revogação de consentimento</option>
+                            <option value="Informações sobre o tratamento" data-i18n="privacy.request.type5">Informações sobre o tratamento</option>
+                            <option value="Outra solicitação" data-i18n="privacy.request.type6">Outra solicitação</option>
+                        </select>
+                    </label>
+                    <label for="privacy-message"><span data-i18n="privacy.request.message">Mensagem</span>
+                        <textarea id="privacy-message" name="message" rows="5" required></textarea>
+                    </label>
+                    <input type="text" name="_honey" class="contact-form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="_subject" value="Solicitação de dados — LGPD CeLore">
+                    <button class="btn-primary" type="submit" data-i18n="privacy.request.submit">Enviar solicitação</button>
+                </form>
+            </aside>
+        </div>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p class="footer-logo">CeLore<span>.</span></p>
+            <div class="footer-row"><nav><a href="index.html" data-i18n="privacy.back">Voltar ao site</a><button type="button" class="cookie-settings-link" id="open-cookie-settings" data-i18n="cookies.settings">Configurações de cookies</button></nav></div>
+            <p class="footer-small">© <span id="ano">2026</span> CeLore</p>
+        </div>
+    </footer>
+    <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-labelledby="cookie-title" hidden>
+        <h2 id="cookie-title" data-i18n="cookies.title">Sua privacidade importa</h2><p data-i18n="cookies.text">Usamos cookies essenciais para o funcionamento básico do site.</p>
+        <div class="cookie-actions"><button type="button" class="btn-primary" id="accept-cookies" data-i18n="cookies.accept">Aceitar todos</button><button type="button" class="btn-ghost" id="reject-cookies" data-i18n="cookies.reject">Recusar não essenciais</button><button type="button" class="cookie-link-button" id="customize-cookies" data-i18n="cookies.customize">Personalizar</button></div>
+        <div class="cookie-preferences" id="cookie-preferences" hidden><label><span><strong data-i18n="cookies.essential.title">Essenciais</strong></span><input type="checkbox" checked disabled></label><label><span><strong data-i18n="cookies.analytics.title">Análise</strong></span><input type="checkbox" id="cookie-analytics"></label><label><span><strong data-i18n="cookies.functional.title">Funcionalidade</strong></span><input type="checkbox" id="cookie-functional"></label><button type="button" class="btn-primary" id="save-cookie-preferences" data-i18n="cookies.save">Salvar preferências</button></div>
+    </aside>
+    <script src="js/script.js" defer></script>
+</body>
+</html>

@@ -7,6 +7,15 @@
     <meta name="description"
         content="CeLore — Plataforma integrada de CRM + DMS para empresas de motocicletas elétricas no Brasil.">
     <title>CeLore — CRM + DMS para motos elétricas</title>
+    <script>
+        (function () {
+            try {
+                var theme = localStorage.getItem('celore-theme');
+                if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+                document.documentElement.dataset.theme = theme;
+            } catch (_) { }
+        }());
+    </script>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -15,14 +24,24 @@
     <header class="topo">
         <nav class="menu" aria-label="Navegação principal">
             <a class="logo" href="#">
-                <img src="./logo.png" alt="Logo CeLore">
+                <img src="./assets/logo.png" alt="Logo CeLore">
             </a>
             <ul id="menu-list">
-                <li><a href="#plataformas">Plataforma</a></li>
-                <li><a href="#ecossistema">Ecossistema</a></li>
-                <li><a href="#contato">Contato</a></li>
+                <li><a href="#plataformas" data-i18n="nav.platform">Plataforma</a></li>
+                <li><a href="#atuacao" data-i18n="nav.ecosystem">Atuação</a></li>
+                <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
+                <li><a href="privacidade.html" data-i18n="nav.privacy">Privacidade</a></li>
             </ul>
             <div class="menu-side">
+                <div class="language-switcher" aria-label="Idioma">
+                    <button type="button" data-lang="pt" aria-label="Português">PT</button>
+                    <span aria-hidden="true">|</span>
+                    <button type="button" data-lang="en" aria-label="English">EN</button>
+                </div>
+                <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ativar modo claro">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.4A9 9 0 1 1 8.6 3a7 7 0 0 0 12.4 12.4Z"/></svg>
+                </button>
                 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-list"
                     aria-label="Abrir menu">
                     <span></span><span></span>
@@ -31,17 +50,17 @@
         </nav>
 
         <div class="hero">
-            <p class="hero-badge reveal"><span class="dot"></span> CRM + DMS &nbsp;//&nbsp; Baixada Santista — BR</p>
-            <h1 class="reveal" style="--i:1">
+            <p class="hero-badge reveal"><span class="dot"></span><span data-i18n="hero.badge">CRM + DMS &nbsp;//&nbsp; Baixada Santista — BR</span></p>
+            <h1 class="reveal" style="--i:1" data-i18n="hero.title">
                 O sistema operacional das lojas de motos elétricas.
             </h1>
-            <p class="hero-sub reveal" style="--i:2">
+            <p class="hero-sub reveal" style="--i:2" data-i18n="hero.subtitle">
                 Plataforma integrada de <span>CRM</span> + <span>DMS</span> para vender,
                 gerenciar estoque e operar assistência — tudo em tempo real.
             </p>
             <div class="hero-actions reveal" style="--i:3">
-                <a class="btn-primary" href="#plataformas">Ver demonstração</a>
-                <a class="btn-ghost" href="#contato">Falar com especialista</a>
+                <a class="btn-primary" href="#plataformas" data-i18n="hero.demo">Ver demonstração</a>
+                <a class="btn-ghost" href="#contato" data-i18n="hero.specialist">Falar com especialista</a>
             </div>
             <dl class="hero-meta reveal" style="--i:4">
                 <div>
@@ -66,7 +85,7 @@
                 <span class="sys-live"><span class="dot"></span> ao vivo</span>
             </figcaption>
             <div class="sys-shot">
-                <img src="./sistema.png" alt="Foto do dashboard principal do CeLore" data-parallax-img>
+                <img src="./assets/sistema.png" alt="Foto do dashboard principal do CeLore" data-parallax-img>
             </div>
             <div class="sys-chip chip-a" data-parallax="0.06">Estoque sincronizado</div>
             <div class="sys-chip chip-b" data-parallax="0.12">Venda #1248 aprovada</div>
@@ -87,62 +106,70 @@
     <main>
         <section id="plataformas" class="sec">
             <div class="sec-head reveal">
-                <p class="eyebrow">01 — Plataforma</p>
-                <h2>Tudo conectado.<br>Em tempo real.</h2>
-                <p class="sec-sub">Um único painel para a operação inteira. Sem planilhas, sem retrabalho, sem achismo.
+                <p class="eyebrow" data-i18n="platform.eyebrow">01 — Plataforma</p>
+                <h2 data-i18n="platform.title">Tudo conectado.<br>Em tempo real.</h2>
+                <p class="sec-sub" data-i18n="platform.subtitle">Um único painel para a operação inteira. Sem planilhas, sem retrabalho, sem achismo.
                 </p>
             </div>
             <ul class="plat-list">
                 <li class="reveal" style="--i:0"><span class="idx">01</span>
                     <div>
                         <h3>DMS</h3>
-                        <p>Gestão de concessionária: veículos, documentos e garantia.</p>
+                        <p data-i18n="platform.dms">Gestão de concessionária: veículos, documentos e garantia.</p>
                     </div><span class="tag">Núcleo</span>
                 </li>
                 <li class="reveal" style="--i:1"><span class="idx">02</span>
                     <div>
                         <h3>CRM</h3>
-                        <p>Funil, follow-up e pós-venda que convertem visita em venda.</p>
+                        <p data-i18n="platform.crm">Funil, follow-up e pós-venda que convertem visita em venda.</p>
                     </div><span class="tag">Vendas</span>
                 </li>
                 <li class="reveal" style="--i:2"><span class="idx">03</span>
                     <div>
                         <h3>Estoque</h3>
-                        <p>Peças e baterias com baixa automática e alerta de ruptura.</p>
+                        <p data-i18n="platform.stock">Peças e baterias com baixa automática e alerta de ruptura.</p>
                     </div><span class="tag">Tempo real</span>
                 </li>
                 <li class="reveal" style="--i:3"><span class="idx">04</span>
                     <div>
                         <h3>Oficina</h3>
-                        <p>Ordens de serviço, checklist e histórico por chassi.</p>
+                        <p data-i18n="platform.workshop">Ordens de serviço, checklist e histórico por chassi.</p>
                     </div><span class="tag">Serviço</span>
                 </li>
                 <li class="reveal" style="--i:4"><span class="idx">05</span>
                     <div>
                         <h3>Financeiro</h3>
-                        <p>Parcelas, repasses e comissões conciliados na hora.</p>
+                        <p data-i18n="platform.finance">Parcelas, repasses e comissões conciliados na hora.</p>
                     </div><span class="tag">Caixa</span>
                 </li>
                 <li class="reveal" style="--i:5"><span class="idx">06</span>
                     <div>
                         <h3>Relatórios</h3>
-                        <p>Giro, margem e conversão por vendedor, loja e modelo.</p>
+                        <p data-i18n="platform.reports">Giro, margem e conversão por vendedor, loja e modelo.</p>
                     </div><span class="tag">Dados</span>
                 </li>
             </ul>
+            <div class="platform-cta reveal" data-reveal="zoom">
+                <h2 data-i18n="cta.title">Pronto para acelerar sua operação?</h2>
+                <p data-i18n="cta.text">Teste o CeLore na sua loja com seus dados reais.</p>
+                <div class="hero-actions">
+                    <a class="btn-primary" href="#contato" data-i18n="cta.access">Solicitar acesso</a>
+                    <a class="btn-ghost" href="#plataformas" data-i18n="cta.review">Rever plataforma</a>
+                </div>
+            </div>
         </section>
 
-        <section id="ecossistema" class="sec eco">
+        <section id="atuacao" class="sec eco">
             <div class="eco-grid">
                 <div class="reveal" data-reveal="left">
-                    <p class="eyebrow">02 — Ecossistema</p>
-                    <h2>Atuação na<br>Baixada Santista.</h2>
-                    <p class="sec-sub">Nascemos onde a operação acontece: salão, pátio e oficina. O CeLore fala a língua
+                    <p class="eyebrow" data-i18n="eco.eyebrow">02 — Atuação</p>
+                    <h2 data-i18n="eco.title">Atuação na<br>Baixada Santista.</h2>
+                    <p class="sec-sub" data-i18n="eco.subtitle">Nascemos onde a operação acontece: salão, pátio e oficina. O CeLore fala a língua
                         de quem vende moto elétrica no litoral — umidade, entrega e assistência rápida.</p>
                     <ul class="eco-points">
-                        <li>Implantação em dias, não meses</li>
-                        <li>Suporte em português, no seu fuso</li>
-                        <li>Funciona no balcão e no celular</li>
+                        <li data-i18n="eco.point1">Implantação em dias, não meses</li>
+                        <li data-i18n="eco.point2">Suporte em português, no seu fuso</li>
+                        <li data-i18n="eco.point3">Funciona no balcão e no celular</li>
                     </ul>
                     <ul class="eco-stats">
                         <li class="reveal" style="--i:0"><strong><span data-count="120"
@@ -155,33 +182,70 @@
                     <a class="btn-ghost" href="#contato">Conhecer a operação</a>
                 </div>
                 <figure class="eco-fig reveal" style="--i:1" data-reveal="wipe">
-                    <img src="./Santos.jpg" alt="Baixada Santista">
+                    <img src="./assets/Santos.jpg" alt="Baixada Santista">
                     <figcaption><span class="dot"></span> Santos — SP · 23.9°S 46.3°W</figcaption>
                 </figure>
             </div>
         </section>
 
-        <section class="cta reveal" data-reveal="zoom">
-            <h2>Pronto para acelerar sua operação?</h2>
-            <p>Teste o CeLore na sua loja com seus dados reais.</p>
-            <div class="hero-actions">
-                <a class="btn-primary" href="#contato">Solicitar acesso</a>
-                <a class="btn-ghost light" href="#plataformas">Rever plataforma</a>
+        <section id="suporte" class="support-section sec">
+            <div class="support-copy reveal" data-reveal="left">
+                <p class="section-marker"><span data-i18n="support.eyebrow">SUPORTE</span><i></i></p>
+                <h2 data-i18n="support.title">Suporte humanizado, acelerado por IA.</h2>
+                <p data-i18n="support.text">A inteligência artificial pode apoiar internamente a equipe na organização de processos e na produtividade. O atendimento ao cliente é realizado por pessoas.</p>
             </div>
+            <ol class="support-list reveal" data-reveal="right">
+                <li><span class="support-number">01</span><div class="support-icon" aria-hidden="true">◆</div><div><h3 data-i18n="support.item1.title">Time especializado</h3><p data-i18n="support.item1.text">Equipe preparada para entender o mercado e a operação do cliente.</p></div></li>
+                <li><span class="support-number">02</span><div class="support-icon" aria-hidden="true">✦</div><div><h3 data-i18n="support.item2.title">IA interna</h3><p data-i18n="support.item2.text">Uso de inteligência artificial internamente para melhorar a produtividade da equipe, sem automatizar necessariamente o atendimento ao cliente.</p></div></li>
+                <li><span class="support-number">03</span><div class="support-icon" aria-hidden="true">○</div><div><h3 data-i18n="support.item3.title">Atendimento humanizado</h3><p data-i18n="support.item3.text">O contato é conduzido pela equipe com atenção à operação e às necessidades de cada cliente.</p></div></li>
+                <li><span class="support-number">04</span><div class="support-icon" aria-hidden="true">⌁</div><div><h3 data-i18n="support.item4.title">Conhecimento real</h3><p data-i18n="support.item4.text">Entendimento técnico da plataforma e do contexto de operação para orientar o cliente.</p></div></li>
+            </ol>
+        </section>
+
+        <section id="contato" class="presentation-section sec">
+            <div class="presentation-copy reveal" data-reveal="left">
+                <p class="section-marker"><span data-i18n="presentation.eyebrow">CONTATO</span><i></i></p>
+                <h2 data-i18n="presentation.title">Quer saber como funciona a Plataforma de Gestão Digital?</h2>
+                <p class="presentation-text" data-i18n="presentation.text">Entre em contato pelo WhatsApp ou preencha o formulário para agendar uma apresentação da plataforma.</p>
+
+            </div>
+
+            <aside class="contact-card reveal" data-reveal="right" aria-labelledby="contact-title">
+                <h3 id="contact-title" data-i18n="contact.title">Solicite uma apresentação</h3>
+                <p data-i18n="contact.subtitle">Conte-nos como podemos entrar em contato.</p>
+                <form class="contact-form-new" action="https://formsubmit.co/celore.solutions@gmail.com" method="POST">
+                    <label for="contact-name"><span data-i18n="contact.name">Nome completo</span>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                    </label>
+                    <label for="contact-phone"><span data-i18n="contact.phone">Telefone</span>
+                        <input id="contact-phone" name="phone" type="tel" autocomplete="tel" required>
+                    </label>
+                    <label for="contact-email"><span data-i18n="contact.email">E-mail</span>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                    </label>
+                    <label for="contact-company"><span data-i18n="contact.company">Empresa</span>
+                        <input id="contact-company" name="company" type="text" autocomplete="organization" required>
+                    </label>
+                    <input type="text" name="_honey" class="contact-form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="_subject" value="Solicitação de apresentação — CeLore">
+                    <button class="btn-primary" type="submit" data-i18n="contact.submit">Solicitar contato</button>
+                </form>
+            </aside>
         </section>
     </main>
 
-    <footer id="contato">
+    <footer>
         <div class="footer-content">
             <p class="footer-logo">CeLore<span>.</span></p>
             <p class="footer-tag">CRM + DMS para motos elétricas no Brasil.</p>
             <div class="footer-row">
-                <a href="mailto:celore.solutions@gmail.com">celore.solutions@gmail.com</a>
                 <nav aria-label="Rodapé">
                     <a href="#plataformas">Plataforma</a>
-                    <a href="#ecossistema">Ecossistema</a>
+                    <a href="#atuacao" data-i18n="nav.ecosystem">Atuação</a>
                     <a href="https://www.instagram.com/celore.solutions?stkn=NzF4MWdjeXhnemp6"
                         class="botao-link">Instagram</a>
+                    <a href="privacidade.html">Política de Cookies e Privacidade</a>
+                    <button type="button" class="cookie-settings-link" id="open-cookie-settings">Configurações de cookies</button>
                 </nav>
             </div>
             <p class="footer-small">© <span id="ano">2026</span> CeLore — Baixada Santista, SP.</p>
@@ -189,6 +253,26 @@
     </footer>
 
     <button id="topo-btn" type="button" aria-label="Voltar ao topo">↑</button>
+
+    <div class="cookie-backdrop" id="cookie-backdrop" hidden></div>
+    <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
+        <div>
+            <h2 id="cookie-title" data-i18n="cookies.title">Sua privacidade importa</h2>
+            <p data-i18n="cookies.text">Usamos cookies essenciais para o funcionamento básico do site. Cookies não essenciais só serão usados após sua escolha.</p>
+        </div>
+        <div class="cookie-actions">
+            <button type="button" class="btn-primary" id="accept-cookies" data-i18n="cookies.accept">Aceitar todos</button>
+            <button type="button" class="btn-ghost" id="reject-cookies" data-i18n="cookies.reject">Recusar não essenciais</button>
+            <button type="button" class="cookie-link-button" id="customize-cookies" data-i18n="cookies.customize">Personalizar</button>
+        </div>
+        <div class="cookie-preferences" id="cookie-preferences" hidden>
+            <label><span><strong data-i18n="cookies.essential.title">Essenciais</strong><small data-i18n="cookies.essential.text">Necessários para recursos básicos e preferências.</small></span><input type="checkbox" checked disabled></label>
+            <label><span><strong data-i18n="cookies.analytics.title">Análise</strong><small data-i18n="cookies.analytics.text">Cookies opcionais de medição e desempenho.</small></span><input type="checkbox" id="cookie-analytics"></label>
+            <label><span><strong data-i18n="cookies.functional.title">Funcionalidade</strong><small data-i18n="cookies.functional.text">Cookies opcionais que lembram configurações.</small></span><input type="checkbox" id="cookie-functional"></label>
+            <label><span><strong data-i18n="cookies.advertising.title">Publicidade</strong><small data-i18n="cookies.advertising.text">Nenhum cookie publicitário está configurado neste site.</small></span><input type="checkbox" id="cookie-advertising" disabled></label>
+            <button type="button" class="btn-primary" id="save-cookie-preferences" data-i18n="cookies.save">Salvar preferências</button>
+        </div>
+    </aside>
     <script src="js/script.js" defer></script>
 </body>
 
